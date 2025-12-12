@@ -15,7 +15,7 @@ builder.Services.AddScoped(sp => new HttpClient
 
 //Registration Services
 builder.Services.AddScoped<HeroService>();
-builder.Services.AddScoped<BlogService>();
+builder.Services.AddScoped<IBlogService, BlogService>();
 builder.Services.AddScoped<AboutService>();
 builder.Services.AddScoped<TeamMemberService>();
 builder.Services.AddScoped<ITokenStorageService, LocalTokenStorageService>();
