@@ -18,7 +18,7 @@
         height: 2px;
         left: 0;
         bottom: -4px;
-        background-color: #0099FF;
+        background-color: #3CB9E0;
         transition: width 0.3s;
     }
 
@@ -32,150 +32,134 @@
         }
 
 /* ====================Home section===================*/
-/* --- Hero Carousel Styles --- */
-
-.base-carousel-wrapper {
-    /* Optional: Set max width if needed, or let container handle it */
-    margin: 2rem 0;
+.trust-hero {
+    width: 100%;
+    padding: 90px 0 60px;
+    background: linear-gradient(135deg, #001829, #00324d);
+    color: #fff;
 }
 
-.carousel-item {
-    position: relative;
+.trust-hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1300px;
+    margin: auto;
+    padding: 0 20px;
+    gap: 50px;
 }
 
-    /* Base Image Height and Fit */
-    .carousel-item img {
-        height: 60vh; /* Increased height for better impact */
-        object-fit: cover;
-        filter: brightness(0.9); /* Slightly darken image globally */
+/* Left Text Section */
+.trust-hero-title {
+    font-size: 3rem;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+    .trust-hero-title span {
+        color: #3CB9E0;
     }
 
-/* Dark Gradient Overlay for Contrast */
-.base-carousel-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    /* Soft gradient from transparent to a dark gray/black */
-    background: linear-gradient( to top, rgba(0, 0, 0, 0.4) 0%, /* Darker at bottom */
-    rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0.1) 100% /* Lighter at top */
-    );
-    z-index: 10;
+.trust-hero-subtitle {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    opacity: 0.9;
+    max-width: 480px;
 }
 
-/* Caption Container Styling */
-.base-caption-content {
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    /* Override Bootstrap's default caption background/padding */
-    background: none !important;
-    padding-bottom: 5rem; /* Push content up slightly from the very bottom */
-    z-index: 20; /* Ensure content is above the overlay */
+/* Buttons */
+.trust-hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
 }
 
-/* Hero Title Styling */
-.base-hero-title {
-    color: #FFFFFF; /* White text for high contrast */
-    font-size: 4.5rem; /* Large, impactful size */
-    font-weight: 800; /* Extra bold */
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Subtle shadow for text pop */
-    letter-spacing: -1px;
-    margin-bottom: 1rem;
-    line-height: 1.1;
-    max-width: 80%;
-    /* Apply a subtle animation for professionalism */
-    animation: fadeInDown 1s ease-out;
+.trust-btn-primary,
+.trust-btn-secondary {
+    padding: 12px 32px;
+    border-radius: 40px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s ease;
 }
 
-/* Hero Description Styling */
-.base-hero-description {
-    color: #DDDDDD; /* Light gray/white text */
-    font-size: 1.5rem;
-    font-weight: 400;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
-    max-width: 70%;
-    margin-bottom: 2rem;
-    /* Apply a subtle animation for professionalism */
-    animation: fadeInUp 1s ease-out 0.2s; /* Start slightly later */
+/* Primary Button */
+.trust-btn-primary {
+    background: #3CB9E0;
+    color: #000000;
 }
 
-/* Carousel Indicators (Dots) */
-.carousel-indicators button {
-    background-color: #0099FF; /* Brand Cyan color for indicators */
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    opacity: 0.6;
-    transition: opacity 0.3s, background-color 0.3s;
-}
-
-.carousel-indicators .active {
-    background-color: #0099FF; /* Active indicator is solid Brand Cyan */
-    opacity: 1;
-}
-
-/* --- Keyframe Animations for Caption Text (Requires additional CSS) --- */
-@keyframes fadeInDown {
-    0% {
-        opacity: 0;
-        transform: translateY(-20px);
+    .trust-btn-primary:hover {
+        background: #0edcff;
+        color: #000000;
+        transform: translateY(-3px);
     }
 
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
+/* Secondary Button */
+.trust-btn-secondary {
+    border: 2px solid #3CB9E0;
+    color: #3CB9E0;
 }
 
-@keyframes fadeInUp {
-    0% {
-        opacity: 0;
-        transform: translateY(20px);
+    .trust-btn-secondary:hover {
+        background: rgba(14, 220, 255, 0.15);
+        border: 2px solid #0edcff;
+        color: #0edcff;
+        transform: translateY(-3px);
     }
 
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
+/* Trust Badges */
+.trust-badges {
+    display: flex;
+    gap: 25px;
+    margin-top: 40px;
 }
 
+.trust-badge {
+    text-align: left;
+    border-left: 3px solid #0edcff;
+    padding-left: 12px;
+    opacity: 0.9;
+}
 
-/* --- Responsive Adjustments --- */
+    .trust-badge h3 {
+        margin: 0;
+        font-size: 1.4rem;
+        font-weight: 700;
+    }
+
+    .trust-badge p {
+        margin: 0;
+        font-size: 0.9rem;
+        opacity: 0.8;
+    }
+
+/* Right Image */
+.trust-hero-image img {
+    width: 100%;
+    max-width: 520px;
+    border-radius: 20px;
+    box-shadow: 0px 10px 35px rgba(0, 0, 0, 0.4);
+    object-fit: cover;
+}
+
+/* Responsive */
 @media (max-width: 992px) {
-    .carousel-item img {
-        height: 50vh;
+    .trust-hero-container {
+        flex-direction: column;
+        text-align: center;
     }
 
-    .base-hero-title {
-        font-size: 3rem;
+    .trust-hero-title {
+        font-size: 2.4rem;
     }
 
-    .base-hero-description {
-        font-size: 1.2rem;
-    }
-}
-
-@media (max-width: 576px) {
-    .carousel-item img {
-        height: 40vh;
-    }
-
-    .base-hero-title {
-        font-size: 2rem;
-        padding: 0 1rem;
-    }
-
-    .base-hero-description {
-        font-size: 1rem;
-        padding: 0 1rem;
+    .trust-badges {
+        justify-content: center;
     }
 }
 
 /*================== About Section ====================*/
-/* --- Stat Boxes (Using base-about-stat) --- */
 .base-about-stat {
     padding: 1.2rem 1.5rem; /* Increased padding */
     border-radius: 12px;
@@ -183,31 +167,30 @@
     text-align: center;
     background-color: #FFFFFF;
     color: #333333;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); /* Softer initial shadow */
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; /* Added border-color transition */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; 
     border: 1px solid #EEEEEE;
 }
 
     .base-about-stat:hover {
         transform: translateY(-5px);
-        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); /* Lighter, higher lift shadow on hover */
-        border-color: #0099FF; /* Highlight border on hover */
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); 
+        border-color: #3CB9E0; 
     }
 
 /* Stat Accent Styling */
 .base-stat-1 {
-    border-bottom: 4px solid #0099FF; /* Brand Cyan accent */
+    border-bottom: 4px solid #3CB9E0; /* Brand Cyan accent */
 }
 
 .base-stat-2 {
-    border-bottom: 4px solid #555555; /* Darker accent */
+    border-bottom: 4px solid #3CB9E0; /* Darker accent */
 }
-/* Stat 3 uses a solid background for maximum contrast/impact */
 .base-stat-3 {
-    background-color: #0099FF; /* Brand Cyan */
+    background-color: #3CB9E0;
     color: #FFFFFF; /* White text */
     border: none;
-    border-bottom: 4px solid #0077CC;
+    border-bottom: 4px solid #004358;
 }
 
     .base-stat-3 h3, .base-stat-3 p {
@@ -253,7 +236,6 @@
 
     .base-play-btn:hover {
         transform: scale(1.1);
-        /* Changed shadow back to the RED accent for consistency with button color */
         box-shadow: 0 10px 30px rgba(255, 77, 77, 0.6);
     }
 
@@ -264,7 +246,7 @@
 }
 
     .base-video-wrapper img:hover {
-        transform: scale(1.02); /* Reduced scale slightly */
+        transform: scale(1.02); 
         filter: brightness(0.85);
     }
 
@@ -297,14 +279,14 @@
 
 /* --- CTA Section Styling --- */
 .base-contact-cta {
-    background: linear-gradient(135deg, #0099FF, #0077CC); /* Using Brand Cyan gradient */
+    background: linear-gradient(135deg, #0099FF, #0077CC);
     color: #FFFFFF;
 }
 
 /* Inverted CTA button (white background on dark banner) */
 .base-cta-inverted {
     background-color: #FFFFFF !important;
-    color: #0099FF !important; /* Brand Cyan text */
+    color: #0099FF !important;
     border: 1px solid #FFFFFF !important;
     transition: all 0.3s ease;
 }
@@ -346,23 +328,12 @@
 
 /*========================Service Section==================*/
 /* --- Base Utility & Typography (Required for a unified look) --- */
-.base-main-title {
-    font-size: 3rem;
-    font-weight: 700;
-    color: #333333;
-}
+
 
 .base-sub-heading {
     font-size: 1.6rem;
     font-weight: 600;
     color: #444444;
-}
-
-.base-subtitle-text {
-    font-size: 1rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: #0099FF; /* Brand Cyan */
 }
 
 .base-text {
@@ -405,27 +376,16 @@
 
 /* --- Service Card Styles (Exclusive Services - Section 2) --- */
 .service-card {
-    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease; /* Added border-color transition */
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
     cursor: pointer;
-    border: 1px solid #e0e0e0 !important; /* Added border for definition */
+    border: 1px solid #e0e0e0 !important; 
 }
 
     .service-card:hover {
         transform: translateY(-10px);
         box-shadow: 0 20px 50px rgba(0,0,0,0.15);
-        border-color: #0099FF !important; /* NEW: Border color change on hover */
+        border-color: #3CB9E0 !important;
     }
-
-.service-icon i {
-    transition: transform 0.3s ease, color 0.3s ease;
-}
-
-.service-card:hover .service-icon i {
-    transform: rotate(10deg) scale(1.2);
-    /* Note: Original hover color was a mix of blue/purple. */
-    /* Keeping original hover color for consistency with user's CSS */
-    color: #6f42c1 !important;
-}
 
 /* --- Differentiator List Styling --- */
 .base-value-list {
@@ -438,7 +398,7 @@
         font-size: 1.1rem;
         margin-bottom: 0.8rem;
         color: #555555;
-        list-style: none; /* Removed default bullet */
+        list-style: none;
     }
 
 /* --- Modern Tech Stack Card Styling (Technology Stack - Section 4) --- */
@@ -449,7 +409,7 @@
 
     .tech-stack-card:hover {
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-        border-color: #0099FF; /* Highlight border on hover */
+        border-color: #3CB9E0; /* Highlight border on hover */
         transform: translateY(-5px); /* NEW: Subtle lift on hover */
     }
 
@@ -480,7 +440,7 @@
     .product-card:hover {
         transform: translateY(-6px);
         box-shadow: 0 14px 28px rgba(0,0,0,0.12);
-        border-color: #0099FF; /* Added hover effect for border */
+        border-color: #3CB9E0;
     }
 
     .product-card h5 {
@@ -527,17 +487,8 @@
     .why-card:hover {
         transform: translateY(-12px);
         box-shadow: 0 25px 50px rgba(0,0,0,0.15);
-        border-color: #0099FF; /* Highlight border on hover */
+        border-color: #3CB9E0;
     }
-
-.icon-container i {
-    transition: transform 0.4s ease, color 0.4s ease;
-}
-
-.why-card:hover .icon-container i {
-    transform: scale(1.3) rotate(10deg);
-    color: #0d6efd;
-}
 
 @keyframes float {
     0%, 100% {
@@ -550,54 +501,26 @@
 }
 
 /*========================Blog Section=================*/
-.blog-card {
-    position: relative;
-    border-radius: 1rem;
-    overflow: hidden;
-    transition: transform 0.4s, box-shadow 0.4s;
-    background-color: #fff;
-}
-    .blog-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-    }
-    .blog-card .blogoverlay {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0,0,0,0.5);
-        color: white;
-        opacity: 0;
-        padding: 1rem;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-        transition: opacity 0.3s ease-in-out;
-    }
-    .blog-card:hover .blogoverlay {
-        opacity: 1;
-    }
-.card-title {
-    font-weight: 600;
-    font-size: 1.1rem;
-}
-.card-text {
-    font-size: 0.9rem;
-}
-.btn-gradient {
-    background: linear-gradient(135deg, #0d6efd, #6610f2);
-    color: white;
-    border: none;
+/* Overlay that appears on hover */
+.blog-card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 220px;
+    background: rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     transition: opacity 0.3s;
 }
-    .btn-gradient:hover {
-        opacity: 0.9;
-    }
-.card-body small {
-    font-size: 0.8rem;
+
+.blog-hover-card:hover .blog-card-overlay {
+    opacity: 1;
 }
+
+/* Overlay button */
 
 /*======================Team Section=================*/
 .team-card {
@@ -638,7 +561,7 @@
 }
 .form-control:focus {
     box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
-    border-color: #4e73df;
+    border-color: #3CB9E0;
 }
 
 
@@ -647,8 +570,8 @@
     color: #333333;
 }
 .hover-color {
-    transition: background-color 0.3s ease; /* Smooth color change */
-    background-color: #f5f5f5; /* Soft, light hover color */
+    transition: background-color 0.3s ease;
+    background-color: #f5f5f5;
 }
 
 .main-title {
@@ -705,18 +628,21 @@
 
 /* --- Custom Primary Button --- */
 .base-btn-primary {
-    background: linear-gradient(135deg, var(--brand-cyan), var(--brand-cyan-dark));
-    color: white;
+    background: #3CB9E0;
+    color: #000000;
     border: none;
     padding: 0.75rem 2rem;
-    border-radius: 50px;
     font-weight: 600;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 0.25rem;
+    text-decoration: none;
+    display: inline-block;
 }
 
     .base-btn-primary:hover {
+        background: #0edcff;
+        color: #000000;
         transform: translateY(-2px);
-        box-shadow: 0 5px 15px rgba(0, 153, 255, 0.4);
     }
 
 /* --- Floating Contact Widget --- */
@@ -767,7 +693,7 @@
     font-family: 'Poppins', sans-serif;
     font-weight: 500;
     font-size: 1rem;
-    color: #1b6ec2; /* primary link color */
+    color: #3CB9E0; /* primary link color */
     text-decoration: none;
     cursor: pointer;
     display: inline-flex;
@@ -797,38 +723,32 @@
 
 /*Logo*/
 .jatra-logo {
-    /* Ensures everything is on one line and aligned */
     display: inline-flex;
     align-items: center;
-    gap: 0; /* Control spacing manually */
-    font-size: 1.5rem; /* Base size, adjust as needed */
+    gap: 0;
+    font-size: 1.5rem;
 }
 
 .jatra-text {
-    /* Styling for 'jatra' */
     color: #333333;
-    font-weight: 700; /* Semi-bold or bold, matching your desired 'jatra' look */
-    /* Ensure the font matches the requested style for Jatra */
-    font-family: Arial, sans-serif; /* Replace with your actual logo font */
+    font-weight: 700;
+    font-family: Arial, sans-serif;
 }
 
 .jatra-dot {
-    /* Styling for the blue dot */
-    width: 0.6em; /* Size relative to the font height */
+    width: 0.6em;
     height: 0.6em;
-    background-color: #0099ff; /* The blue color */
+    background-color: #3CB9E0;
     border-radius: 50%;
-    margin: 0 0.3em; /* Space it out from 'jatra' and 'software' */
+    margin: 0 0.3em;
     display: inline-block;
     vertical-align: middle;
-    font-style: italic; /* Makes it italic */
+    font-style: italic;
 }
 
 .software-text {
-    /* Styling for 'software' */
-    color: #000; /* Black color */
-    font-weight: 400; /* Lighter weight than 'jatra' */
-    font-size: 0.9em; /* Slightly smaller size than 'jatra' */
-    /* Ensure the font matches the requested style for software */
+    color: #000;
+    font-weight: 400;
+    font-size: 0.9em;
     font-family: Arial, sans-serif;
 }

@@ -7,57 +7,116 @@ using System;
 
 namespace ClientSite.Services
 {
-    public class BlogService
+    public class BlogService : IBlogService
     {
-        private readonly HttpClient _httpClient;
+        private readonly HttpClient _http;
 
-        // Constructor injection
-        public BlogService(HttpClient httpClient)
+        public BlogService(HttpClient http)
         {
-            _httpClient = httpClient;
+            _http = http;
         }
+
+        // Use a relative path so the HttpClient BaseAddress from Program.cs is respected.
+        private const string BaseUrl = "api/blogposts";
 
         public async Task<List<BlogPost>> GetAllBlogsAsync()
         {
             try
             {
-                return await _httpClient.GetFromJsonAsync<List<BlogPost>>("api/BlogPosts")
+                return await _http.GetFromJsonAsync<List<BlogPost>>(BaseUrl)
                        ?? new List<BlogPost>();
             }
-            catch (Exception ex)
+            catch
             {
-                Console.WriteLine($"Error fetching blogs: {ex.Message}");
                 return new List<BlogPost>();
             }
         }
 
-        public async Task<BlogPost?> CreateBlogAsync(BlogPost blog)
+        public async Task<BlogPost?> GetBlogByIdAsync(int id)
         {
             try
             {
-                var response = await _httpClient.PostAsJsonAsync("api/BlogPosts", blog);
-                if (response.IsSuccessStatusCode)
-                {
-                    return await response.Content.ReadFromJsonAsync<BlogPost>();
-                }
+                return await _http.GetFromJsonAsync<BlogPost>($"{BaseUrl}/{id}");
             }
-            catch (Exception ex)
+            catch
             {
-                Console.WriteLine($"Error creating blog: {ex.Message}");
+                return null;
             }
-            return null;
         }
 
-        public async Task<bool> UpdateBlogAsync(int id, BlogPost blog)
+        public async Task<BlogPost?> GetBlogBySlugAsync(string slug)
         {
             try
             {
-                var response = await _httpClient.PutAsJsonAsync($"api/BlogPosts/{id}", blog);
+                return await _http.GetFromJsonAsync<BlogPost>($"{BaseUrl}/slug/{slug}");
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        public async Task<List<BlogPost>> GetBlogsByCategoryAsync(string category)
+        {
+            try
+            {
+                return await _http.GetFromJsonAsync<List<BlogPost>>($"{BaseUrl}/category/{category}")
+                       ?? new List<BlogPost>();
+            }
+            catch
+            {
+                return new List<BlogPost>();
+            }
+        }
+
+        public async Task<List<BlogPost>> GetFeaturedBlogsAsync()
+        {
+            try
+            {
+                return await _http.GetFromJsonAsync<List<BlogPost>>($"{BaseUrl}/featured")
+                       ?? new List<BlogPost>();
+            }
+            catch
+            {
+                return new List<BlogPost>();
+            }
+        }
+
+        public async Task<List<BlogPost>> SearchBlogsAsync(string query)
+        {
+            try
+            {
+                return await _http.GetFromJsonAsync<List<BlogPost>>($"{BaseUrl}/search?query={Uri.EscapeDataString(query)}")
+                       ?? new List<BlogPost>();
+            }
+            catch
+            {
+                return new List<BlogPost>();
+            }
+        }
+
+        public async Task<bool> CreateBlogAsync(BlogPost post)
+        {
+            try
+            {
+                var response = await _http.PostAsJsonAsync(BaseUrl, post);
                 return response.IsSuccessStatusCode;
             }
-            catch (Exception ex)
+            catch
             {
-                Console.WriteLine($"Error updating blog: {ex.Message}");
+                return false;
+            }
+        }
+
+        public async Task<bool> UpdateBlogAsync(int id, BlogPost post)
+        {
+            try
+            {
+                var response = await _http.PutAsJsonAsync($"{BaseUrl}/{id}", post);
+                return response.IsSuccessStatusCode;
+            }
+            catch
+            {
                 return false;
             }
         }
@@ -66,12 +125,11 @@ namespace ClientSite.Services
         {
             try
             {
-                var response = await _httpClient.DeleteAsync($"api/BlogPosts/{id}");
+                var response = await _http.DeleteAsync($"{BaseUrl}/{id}");
                 return response.IsSuccessStatusCode;
             }
-            catch (Exception ex)
+            catch
             {
-                Console.WriteLine($"Error deleting blog: {ex.Message}");
                 return false;
             }
         }

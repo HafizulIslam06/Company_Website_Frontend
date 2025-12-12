@@ -4,7 +4,20 @@
 @inject AboutService AboutService
 @using ClientSite.Pages.Components
 
-<section class="base-about-section base-white-bg py-5">
+<!-- ---  Hero Section --- -->
+<section class="pt-5" style="background-color: #f7faff;">
+    <div class="container text-center py-5">
+        <p class="base-subtitle-text mb-2">OUR JOURNEY SO FAR</p>
+        <h1 class="base-main-title mb-3">
+            Building the Digital Future with <span style="color: #3CB9E0;">Jatra Software</span>
+        </h1>
+        <p class="base-section-description mx-auto" style="max-width: 800px;">
+            Jatra Software Ltd was founded in 2024 with a singular focus to transform challenging business problems into elegant, scalable, and intuitive digital solutions. Since our inception, we have partnered with over 50+ clients globally, delivering more than 100 innovative projects across various industries, from FinTech to E-commerce. We are driven by a passion for technology and a deep commitment to our clients' success, treating every engagement as the beginning of a shared journey.
+        </p>
+    </div>
+</section>
+
+<section class="base-about-section base-white-bg py-5">    
     <div class="container">
         @if (isLoading)
         {
@@ -16,37 +29,24 @@
         }
         else
         {
-            @* --- 1. Main Company Narrative (Expanded Text) --- *@
-            <div class="text-center mb-5 pb-4">
-                <p class="base-subtitle-text mb-2">OUR JOURNEY SO FAR</p>
-                <h1 class="base-main-title mb-4">
-                    Building the Digital Future with <span style="color: #0099FF;">Jatra Software</span>
-                </h1>
-                
-                <p class="base-section-description">
-                    @* This description placeholder is expanded to include history and focus. *@
-                    Jatra Software Ltd was founded in 2024 with a singular focus to transform challenging business problems into elegant, scalable, and intuitive digital solutions. Since our inception, we have partnered with over 50+ clients globally, delivering more than 100 innovative projects across various industries, from FinTech to E-commerce. We are driven by a passion for technology and a deep commitment to our clients' success, treating every engagement as the beginning of a shared journey.
-                </p>
-            </div>
-
             @* --- 2. Mission, Vision, and Core Team (Two-Column Layout) --- *@
             <div class="row align-items-center mb-6 py-4"> @* Increased bottom margin for separation *@
                 <div class="col-lg-6 mb-4 mb-lg-0">
-                    <h3 class="base-sub-heading mb-3" style="color: #0099FF;">
+                    <h3 class="base-sub-heading mb-3" style="color: #000000;">
                         <i class="bi bi-lightbulb-fill me-2"></i> Our Mission & Vision
                     </h3>
 
-                    <div class="mb-4 p-3 rounded" style="border-left: 4px solid #0099FF; background-color: #f7faff;">
-                        <h4 class="fw-bold mb-1 base-text" style="color: #333333;">Our Mission</h4>
+                    <div class="mb-4 p-3 rounded" style="border-left: 4px solid #3CB9E0; background-color: #f7faff;">
+                        <h4 class="fw-bold mb-1 base-text" style="color: #000000;">Our Mission</h4>
                         <p class="base-text base-sub-description mb-0">
-                            To provide **high-impact software development** services that drive operational excellence and measurable business growth for our partners, delivering reliable, future-proof technology.
+                            To empower businesses with innovative, reliable, and scalable software solutions that accelerate growth, improve efficiency, and deliver exceptional user experiences.
                         </p>
                     </div>
 
-                    <div class="mb-4 p-3 rounded" style="border-left: 4px solid #555555; background-color: #f7f7f7;">
-                        <h4 class="fw-bold mb-1 base-text" style="color: #333333;">Our Vision</h4>
+                    <div class="mb-4 p-3 rounded" style="border-left: 4px solid #3CB9E0; background-color: #f7f7f7;">
+                        <h4 class="fw-bold mb-1 base-text" style="color: #000000;">Our Vision</h4>
                         <p class="base-text base-sub-description mb-0">
-                            To be recognized as the **leading innovation partner** in Bangladesh and beyond, empowering businesses to reach their highest potential through cutting-edge technology and exceptional commitment.
+                            To become a leading global technology company recognized for excellence in innovation, quality, and customer success—building digital solutions that shape the future.
                         </p>
                     </div>
 
@@ -118,14 +118,14 @@
     @* Removed inline gradient and added custom class *@
 
     <div class="position-absolute top-0 start-0 w-100 h-100"
-         style="background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.15), transparent 70%);">
+         style="background: linear-gradient(135deg, #3CB9E0, #001829);">        
     </div>
 
     <div class="position-relative">
         <h2 class="base-main-title mb-3 text-white">Let’s Build the Future Together 🚀</h2>
         <p class="base-subtitle-text mb-4 text-light" style="color:#FFF;">Have an idea or project in mind? Let’s make it happen with innovation, speed, and impact.</p> @* Changed text class *@
 
-        <a href="/contact" class="base-btn-secondary rounded-pill fw-bold px-5 base-cta-inverted" @* Used base-btn-secondary and new inverted class *@
+        <a href="/contact" class="base-btn-secondary rounded-pill fw-bold px-5 base-cta-inverted"
            style="background:#fff;">
             <i class="bi bi-chat-dots me-2"></i> Contact Us
         </a>
