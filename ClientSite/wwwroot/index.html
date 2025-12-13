@@ -48,6 +48,9 @@
 
     <!-- Blazor CSS -->
     <link href="ClientSite.styles.css" rel="stylesheet" />
+
+    <!--Calendly-->
+    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
 </head>
 
 <body>
@@ -69,5 +72,65 @@
 
     <!-- JS: Bootstrap Bundle (with Popper) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Small helper script to attach/detach iframe src on modal show/hide.
+         This prevents embed playback before modal opens and stops video when modal closes. -->
+    <script>
+        (function () {
+            // When a modal is shown, set iframe.src from data-src (if present)
+            document.addEventListener('shown.bs.modal', function (e) {
+                try {
+                    var iframe = e.target.querySelector('iframe');
+                    if (iframe) {
+                        var dataSrc = iframe.getAttribute('data-src');
+                        if (dataSrc && iframe.src !== dataSrc) {
+                            iframe.src = dataSrc;
+                        }
+                    }
+                } catch (err) {
+                    console.warn('Error setting iframe src on modal show', err);
+                }
+            });
+
+            // When a modal is hidden, clear iframe.src to stop playback
+            document.addEventListener('hidden.bs.modal', function (e) {
+                try {
+                    var iframe = e.target.querySelector('iframe');
+                    if (iframe) {
+                        // store current src back to data-src so it can be restored next time
+                        var current = iframe.src || '';
+                        if (current) {
+                            iframe.setAttribute('data-src', current);
+                        }
+                        iframe.src = '';
+                    }
+                } catch (err) {
+                    console.warn('Error clearing iframe src on modal hide', err);
+                }
+            });
+        })();
+    </script>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/8801601693138?text=Hi%20I%20want%20to%20schedule%20a%20consultation."
+       target="_blank"
+       class="whatsapp-float"
+       aria-label="Chat on WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+
+    <!-- Calendly -->
+    <button id="calendlyBtn" class="calendly-float" aria-label="Schedule a meeting">
+        <i class="bi bi-calendar-event"></i>
+    </button>
+    <script>
+        document.getElementById("calendlyBtn").addEventListener("click", function () {
+            Calendly.initPopupWidget({
+                url: 'https://calendly.com/hafizul-islam/30min'
+            });
+        });
+    </script>
+    <script src="https://assets.calendly.com/assets/external/widget.js"></script>
 </body>
 </html>
