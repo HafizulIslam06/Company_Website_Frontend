@@ -17,7 +17,7 @@
     </div>
 </section>
 
-<section class="base-about-section base-white-bg py-5">    
+<section class="base-about-section base-white-bg py-5">
     <div class="container">
         @if (isLoading)
         {
@@ -30,7 +30,8 @@
         else
         {
             @* --- 2. Mission, Vision, and Core Team (Two-Column Layout) --- *@
-            <div class="row align-items-center mb-6 py-4"> @* Increased bottom margin for separation *@
+            <div class="row align-items-center mb-6 py-4">
+                @* Increased bottom margin for separation *@
                 <div class="col-lg-6 mb-4 mb-lg-0">
                     <h3 class="base-sub-heading mb-3" style="color: #000000;">
                         <i class="bi bi-lightbulb-fill me-2"></i> Our Mission & Vision
@@ -77,7 +78,7 @@
             <div class="text-center mb-5 pt-4">
                 <h2 class="base-main-title mb-4">Our Core Values</h2>
             </div>
-            
+
             <div class="row text-center mb-5 justify-content-center">
                 <div class="col-md-4 mb-4">
                     <div class="base-about-stat base-stat-1 shadow">
@@ -118,7 +119,7 @@
     @* Removed inline gradient and added custom class *@
 
     <div class="position-absolute top-0 start-0 w-100 h-100"
-         style="background: linear-gradient(135deg, #3CB9E0, #001829);">        
+         style="background: linear-gradient(135deg, #3CB9E0, #001829);">
     </div>
 
     <div class="position-relative">
@@ -132,16 +133,17 @@
     </div>
 </div>
 
+@* Use embed pattern: store embed url in data-src and let the small JS attach it when modal open (prevents blocked embeds and stops playback when closed) *@
 @if (!string.IsNullOrEmpty(aboutSection?.VideoUrl))
 {
-    @* Modal content remains unchanged, but ensure the iframe source is handled *@
+    var embedUrl = GetYouTubeEmbedUrl(aboutSection.VideoUrl);
     <div class="modal fade" id="aboutVideoModal" tabindex="-1" aria-labelledby="aboutVideoModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content border-0 rounded-4 overflow-hidden">
                 <div class="ratio ratio-16x9">
-                    <iframe id="aboutVideo" src="@aboutSection.VideoUrl"
+                    <iframe id="aboutVideo" data-src="@embedUrl" src=""
                             title="@aboutSection.Title"
-                            allow="autoplay; encrypted-media"
+                            allow="autoplay; encrypted-media; picture-in-picture"
                             allowfullscreen></iframe>
                 </div>
             </div>
@@ -164,5 +166,42 @@
         {
             isLoading = false;
         }
+    }
+
+    private string GetYouTubeEmbedUrl(string url)
+    {
+        if (string.IsNullOrWhiteSpace(url))
+            return string.Empty;
+
+        url = url.Trim();
+
+        // Ensure scheme
+        if (!url.StartsWith("http://", StringComparison.OrdinalIgnoreCase) &&
+            !url.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+        {
+            url = "https://" + url;
+        }
+
+        // If it's already an embed url, return as-is (ensure https)
+        if (url.Contains("/embed/"))
+            return url;
+
+        // Short youtu.be links
+        var m = System.Text.RegularExpressions.Regex.Match(url, @"youtu\.be\/([^\?&\/]+)");
+        if (m.Success)
+            return $"https://www.youtube.com/embed/{m.Groups[1].Value}";
+
+        // Standard watch?v=... links (or query param v=)
+        m = System.Text.RegularExpressions.Regex.Match(url, @"[?&]v=([^&]+)");
+        if (m.Success)
+            return $"https://www.youtube.com/embed/{m.Groups[1].Value}";
+
+        // Last resort: try to extract last path segment as id
+        m = System.Text.RegularExpressions.Regex.Match(url, @"youtube\.com\/.*\/([^\?&\/]+)$");
+        if (m.Success)
+            return $"https://www.youtube.com/embed/{m.Groups[1].Value}";
+
+        // Fallback - return original (may fail to embed)
+        return url;
     }
 }

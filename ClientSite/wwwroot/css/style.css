@@ -606,10 +606,6 @@
     }
 
 /*Contact page*/
-:root {
-    --brand-cyan: #0099FF;
-    --brand-cyan-dark: #0077CC;
-}
 .base-title-color {
     color: #333333; /* Dark text for titles */
 }
@@ -622,8 +618,8 @@
 }
 
     .form-control-lg:focus {
-        border-color: var(--brand-cyan); /* Highlight border on focus */
-        box-shadow: 0 0 0 0.25rem rgba(0, 153, 255, 0.25); /* Subtle cyan glow */
+        border-color: #3CB9E0;
+        box-shadow: 0 0 0 0.25rem rgba(0, 153, 255, 0.25);
     }
 
 /* --- Custom Primary Button --- */
@@ -645,47 +641,64 @@
         transform: translateY(-2px);
     }
 
-/* --- Floating Contact Widget --- */
-.floating-contact-widget {
+/*widgets*/
+.whatsapp-float {
     position: fixed;
-    right: 25px;
-    bottom: 30px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    z-index: 9999;
-}
-
-.floating-btn {
-    width: 52px;
-    height: 52px;
+    bottom: 20px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    background-color: #25D366;
+    color: #ffffff;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 26px;
-    color: white !important;
+    z-index: 10000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
     text-decoration: none;
-    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
-    transition: transform 0.2s ease, opacity 0.2s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-    .floating-btn:hover {
+    .whatsapp-float:hover {
         transform: scale(1.1);
-        opacity: 0.9;
+        box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+        color: #ffffff;
     }
 
-    .floating-btn.wa {
-        background-color: #25D366;
+
+/* Calendly badge position */
+.calendly-badge-widget {
+    bottom: 90px !important;
+    right: 20px !important;
+    z-index: 9999 !important;
+}
+.calendly-float {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    background-color: #3cb9e0;
+    color: #ffffff;
+    border-radius: 50%;
+    border: none;
+    font-size: 24px;
+    z-index: 10000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+    .calendly-float:hover {
+        transform: scale(1.1);
     }
 
-    .floating-btn.calendly {
-        background-color: #0069ff;
-    }
 
-    .floating-btn.call {
-        background-color: #28a745;
-    }
 
 /* --- Team View Arrow Design (Link Hover Effect) --- */
 .team-link {
